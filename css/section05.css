@@ -1,0 +1,794 @@
+/* ============================================================
+   SECTION 05 — CHIDINO BRAND & STORE CUSTOMIZATION
+   Scoped under .chidino-customization
+   ============================================================ */
+
+.chidino-customization{
+  --cc5-orange:#EA431C;
+  --cc5-orange-2:#F36B3F;
+  --cc5-red:#B81D24;
+  --cc5-red-2:#DD1D1D;
+  --cc5-warm:#FCA653;
+  --cc5-cream:#FAEBC4;
+  --cc5-paper:#FFFCF8;
+  --cc5-white:#FFFFFF;
+  --cc5-ink:#2B180C;
+  --cc5-text:#1F2937;
+  --cc5-muted:#6B7280;
+  --cc5-line:rgba(43,24,12,.10);
+  --cc5-ease:cubic-bezier(.22,.8,.2,1);
+  --cc5-shadow:0 28px 80px rgba(89,48,20,.12);
+  --cc5-radius:30px;
+
+  /* live accent — swapped by JS */
+  --cc5-accent:#EA431C;
+  --cc5-accent-soft:rgba(234,67,28,.10);
+  --cc5-accent-line:rgba(234,67,28,.24);
+
+  position:relative;
+  isolation:isolate;
+  width:min(1500px,100%);
+  margin:clamp(18px,2.4vw,36px) auto 0;
+  border:1px solid rgba(86,51,28,.10);
+  border-radius:var(--cc5-radius);
+  background:var(--cc5-paper);
+  box-shadow:var(--cc5-shadow);
+  overflow:hidden;
+  padding:clamp(40px,5vw,84px) clamp(24px,5.3vw,82px);
+  font-family:'Estedad','Vazirmatn',sans-serif;
+  color:var(--cc5-ink);
+  direction:rtl;
+}
+
+/* palettes */
+.chidino-customization[data-palette="orange"]{
+  --cc5-accent:#EA431C;
+  --cc5-accent-soft:rgba(234,67,28,.10);
+  --cc5-accent-line:rgba(234,67,28,.26);
+}
+.chidino-customization[data-palette="green"]{
+  --cc5-accent:#2F6B4F;
+  --cc5-accent-soft:rgba(47,107,79,.10);
+  --cc5-accent-line:rgba(47,107,79,.26);
+}
+.chidino-customization[data-palette="black"]{
+  --cc5-accent:#1F2937;
+  --cc5-accent-soft:rgba(31,41,55,.10);
+  --cc5-accent-line:rgba(31,41,55,.26);
+}
+.chidino-customization[data-palette="rose"]{
+  --cc5-accent:#C86B85;
+  --cc5-accent-soft:rgba(200,107,133,.10);
+  --cc5-accent-line:rgba(200,107,133,.26);
+}
+
+.chidino-customization:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 78% 30%,rgba(250,235,196,.42),transparent 42%),
+    radial-gradient(ellipse at 18% 82%,rgba(252,166,83,.14),transparent 46%),
+    linear-gradient(115deg,#fffdfa 0%,#fffaf2 100%);
+}
+.chidino-customization:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+/* ---------- decorative layer ---------- */
+.chidino-customization-bg{
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+}
+.chidino-customization-dots{
+  position:absolute;top:10%;right:6%;width:120px;height:120px;
+  background-image:radial-gradient(var(--cc5-accent-line) 1.2px,transparent 1.2px);
+  background-size:12px 12px;opacity:.7;
+  transition:background-image .6s var(--cc5-ease);
+}
+.chidino-customization-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(183,94,50,.16);
+  transition:border-color .6s var(--cc5-ease);
+}
+.chidino-customization-ring-1{
+  width:520px;height:520px;right:-160px;top:50%;
+  transform:translateY(-50%);
+  border-color:var(--cc5-accent-line);
+}
+.chidino-customization-ring-2{
+  width:340px;height:340px;right:-60px;top:50%;
+  transform:translateY(-50%);border-style:dashed;
+  border-color:var(--cc5-accent-line);
+}
+.chidino-customization-blob{
+  position:absolute;left:2%;top:50%;width:min(42%,520px);aspect-ratio:1;
+  transform:translateY(-50%);
+  border-radius:48% 52% 44% 56%/54% 46% 54% 46%;
+  background:radial-gradient(circle at 35% 30%,rgba(250,235,196,.9),var(--cc5-accent-soft) 58%,transparent 74%);
+  filter:blur(2px);opacity:.9;
+  transition:background .6s var(--cc5-ease);
+}
+.chidino-customization-star{
+  position:absolute;color:var(--cc5-accent);font-size:18px;opacity:.55;line-height:1;
+  transition:color .6s var(--cc5-ease);
+}
+.chidino-customization-star-1{top:14%;right:12%}
+.chidino-customization-star-2{bottom:12%;right:38%;font-size:12px;opacity:.4}
+.chidino-customization-curve{
+  position:absolute;right:-60px;bottom:-80px;width:420px;height:420px;
+  color:var(--cc5-accent-line);transform:rotate(180deg);
+  transition:color .6s var(--cc5-ease);
+}
+
+/* ---------- header ---------- */
+.chidino-customization-header{
+  position:relative;z-index:3;max-width:760px;
+  margin:0 0 clamp(28px,4vw,52px);
+}
+.chidino-customization-eyebrow{
+  margin:0 0 18px;
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:2.4px;
+  text-transform:uppercase;color:var(--cc5-accent);
+  direction:ltr;text-align:right;
+  transition:color .6s var(--cc5-ease);
+}
+.chidino-customization-title{
+  margin:0;
+  font-size:clamp(34px,4.6vw,62px);
+  line-height:1.42;letter-spacing:-2px;font-weight:850;
+  color:var(--cc5-ink);
+}
+.chidino-customization-title-line{display:block}
+.chidino-customization-title-accent{
+  color:var(--cc5-accent);
+  transition:color .6s var(--cc5-ease);
+}
+.chidino-customization-desc{
+  margin:22px 0 0;font-size:14px;line-height:2.2;
+  font-weight:450;color:#81766e;max-width:600px;
+}
+
+/* ============================================================
+   STAGE — split composition
+   ============================================================ */
+.chidino-customization-stage{
+  position:relative;z-index:3;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:22px;
+  align-items:start;
+}
+
+/* ---------- preview (storefront) ---------- */
+.chidino-customization-preview{
+  position:relative;
+  background:#fff;
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:22px;
+  box-shadow:0 24px 70px rgba(89,48,20,.12);
+  overflow:hidden;
+  will-change:clip-path;
+}
+.chidino-customization-preview-chrome{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;
+  background:linear-gradient(180deg,#fffdfa,#fff8ef);
+  border-bottom:1px solid rgba(43,24,12,.07);
+  font-family:'DM Sans',sans-serif;
+}
+.chidino-customization-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(43,24,12,.14);flex:none;
+}
+.chidino-customization-url{
+  margin-inline-start:12px;
+  font-size:10px;font-weight:600;color:var(--cc5-muted);
+  direction:ltr;
+  padding:4px 12px;border-radius:6px;
+  background:rgba(43,24,12,.04);
+}
+.chidino-customization-url b{color:var(--cc5-ink);font-weight:700}
+
+/* storefront shell */
+.chidino-customization-storefront{
+  padding:20px 22px 24px;
+  background:
+    radial-gradient(ellipse at 92% 12%,var(--cc5-accent-soft),transparent 46%),
+    linear-gradient(180deg,#ffffff 0%,#fffaf5 100%);
+  transition:background .6s var(--cc5-ease);
+}
+
+/* store nav */
+.chidino-customization-store-nav{
+  display:flex;align-items:center;gap:16px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(43,24,12,.07);
+}
+.chidino-customization-store-brand{
+  display:flex;align-items:center;gap:9px;flex:none;
+}
+.chidino-customization-store-logo{
+  width:36px;height:36px;flex:none;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:var(--cc5-accent);
+  color:#fff;font-size:14px;font-weight:800;
+  transition:background .6s var(--cc5-ease);
+  box-shadow:0 6px 16px var(--cc5-accent-soft);
+}
+.chidino-customization-store-brand b{
+  font-size:13px;font-weight:800;color:var(--cc5-ink);
+  white-space:nowrap;
+}
+.chidino-customization-store-links{
+  list-style:none;margin:0;padding:0;
+  display:flex;align-items:center;gap:16px;
+  flex:1;min-width:0;
+}
+.chidino-customization-store-links a{
+  font-size:11px;font-weight:600;color:#5a4d43;
+  text-decoration:none;white-space:nowrap;
+  transition:color .22s;
+}
+.chidino-customization-store-links a:hover{color:var(--cc5-accent)}
+.chidino-customization-store-cta{
+  flex:none;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border:0;border-radius:9px;
+  background:var(--cc5-accent);color:#fff;
+  font-family:inherit;font-size:11px;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 18px var(--cc5-accent-soft);
+  transition:background .6s var(--cc5-ease),transform .22s var(--cc5-ease),box-shadow .22s;
+}
+.chidino-customization-store-cta svg{width:13px;height:13px}
+.chidino-customization-store-cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px var(--cc5-accent-line)}
+
+/* store hero */
+.chidino-customization-store-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:20px;align-items:center;
+  padding:26px 0 22px;
+}
+.chidino-customization-store-tag{
+  display:inline-block;
+  padding:4px 10px;border-radius:999px;
+  background:var(--cc5-accent-soft);
+  border:1px solid var(--cc5-accent-line);
+  font-size:9px;font-weight:700;
+  color:var(--cc5-accent);
+  letter-spacing:.4px;
+  transition:all .6s var(--cc5-ease);
+}
+.chidino-customization-store-headline{
+  margin:14px 0 0;
+  font-size:clamp(22px,2.4vw,32px);
+  line-height:1.5;font-weight:850;
+  letter-spacing:-.6px;
+  color:var(--cc5-ink);
+}
+.chidino-customization-store-headline em{
+  font-style:normal;
+  color:var(--cc5-accent);
+  transition:color .6s var(--cc5-ease);
+}
+.chidino-customization-store-desc{
+  margin:12px 0 0;
+  font-size:11px;line-height:2;color:#7d7168;
+  max-width:280px;
+}
+.chidino-customization-store-actions{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+}
+.chidino-customization-store-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 15px;border:0;border-radius:9px;
+  background:var(--cc5-accent);color:#fff;
+  font-family:inherit;font-size:11px;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 20px var(--cc5-accent-soft);
+  transition:background .6s var(--cc5-ease),transform .22s var(--cc5-ease);
+}
+.chidino-customization-store-btn svg{width:13px;height:13px}
+.chidino-customization-store-btn:hover{transform:translateY(-1px)}
+.chidino-customization-store-btn-ghost{
+  padding:9px 15px;border-radius:9px;
+  background:transparent;
+  border:1px solid rgba(43,24,12,.14);
+  font-family:inherit;font-size:11px;font-weight:700;
+  color:#5a4d43;cursor:pointer;
+  transition:all .22s;
+}
+.chidino-customization-store-btn-ghost:hover{
+  border-color:var(--cc5-accent);color:var(--cc5-accent);
+}
+
+/* store hero visual */
+.chidino-customization-store-hero-visual{
+  position:relative;aspect-ratio:1;
+  display:grid;place-items:center;
+}
+.chidino-customization-store-hero-halo{
+  position:absolute;inset:6%;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,var(--cc5-accent-soft),var(--cc5-cream) 70%,transparent 82%);
+  filter:blur(2px);
+  transition:background .6s var(--cc5-ease);
+}
+.chidino-customization-store-hero-visual img{
+  position:relative;z-index:1;
+  width:88%;height:88%;
+  object-fit:contain;
+  filter:drop-shadow(0 20px 30px rgba(89,48,20,.25));
+  transition:transform .8s var(--cc5-ease);
+}
+.chidino-customization-preview:hover .chidino-customization-store-hero-visual img{
+  transform:scale(1.04) rotate(-1.5deg);
+}
+.chidino-customization-store-hero-badge{
+  position:absolute;
+  top:8%;left:4%;z-index:2;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 10px;border-radius:999px;
+  background:#fff;border:1px solid var(--cc5-accent-line);
+  box-shadow:0 10px 24px rgba(89,48,20,.12);
+  font-size:9px;font-weight:700;color:var(--cc5-ink);
+  transition:border-color .6s var(--cc5-ease);
+}
+.chidino-customization-store-hero-badge svg{
+  width:11px;height:11px;color:var(--cc5-accent);
+  transition:color .6s var(--cc5-ease);
+}
+
+/* categories */
+.chidino-customization-store-cats{
+  list-style:none;margin:0;padding:0 0 14px;
+  display:flex;align-items:center;gap:6px;
+  border-bottom:1px solid rgba(43,24,12,.07);
+  overflow-x:auto;scrollbar-width:none;
+}
+.chidino-customization-store-cats::-webkit-scrollbar{display:none}
+.chidino-customization-store-cats li{
+  flex:none;
+  padding:6px 12px;border-radius:8px;
+  font-size:10px;font-weight:700;color:#6e6259;
+  white-space:nowrap;cursor:pointer;
+  transition:all .22s var(--cc5-ease);
+}
+.chidino-customization-store-cats li:hover{color:var(--cc5-accent)}
+.chidino-customization-store-cats li.is-active{
+  background:var(--cc5-accent);color:#fff;
+  box-shadow:0 6px 14px var(--cc5-accent-soft);
+  transition:background .6s var(--cc5-ease),box-shadow .6s var(--cc5-ease);
+}
+
+/* products */
+.chidino-customization-store-products{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;padding-top:16px;
+}
+.chidino-customization-store-product{
+  display:flex;flex-direction:column;gap:8px;
+  padding:10px;
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:14px;
+  background:#fff;
+  transition:transform .22s var(--cc5-ease),box-shadow .22s var(--cc5-ease),border-color .22s;
+}
+.chidino-customization-store-product:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(89,48,20,.08);
+  border-color:var(--cc5-accent-line);
+}
+.chidino-customization-product-thumb{
+  aspect-ratio:1;
+  border-radius:10px;
+  overflow:hidden;
+  background:linear-gradient(140deg,var(--cc5-cream),var(--cc5-accent-soft));
+  display:grid;place-items:center;
+  position:relative;
+}
+.chidino-customization-product-thumb img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--cc5-ease);
+}
+.chidino-customization-store-product:hover .chidino-customization-product-thumb img{
+  transform:scale(1.06);
+}
+.chidino-customization-product-thumb.is-fallback:after{
+  content:"";
+  position:absolute;inset:22%;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--cc5-warm),var(--cc5-accent));
+  opacity:.7;
+}
+.chidino-customization-product-info b{
+  display:block;font-size:11px;font-weight:800;color:var(--cc5-ink);
+}
+.chidino-customization-product-info small{
+  display:block;margin-top:3px;font-size:9px;color:var(--cc5-muted);
+  line-height:1.6;
+}
+.chidino-customization-product-price{
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:800;color:var(--cc5-accent);
+  direction:ltr;text-align:right;
+  transition:color .6s var(--cc5-ease);
+}
+
+/* ============================================================
+   FLOATING CONTROLS
+   ============================================================ */
+.chidino-customization-controls{
+  display:flex;flex-direction:column;gap:12px;
+  position:sticky;top:20px;
+}
+.chidino-customization-card{
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:16px;
+  padding:14px;
+  box-shadow:0 14px 40px rgba(89,48,20,.08);
+  backdrop-filter:blur(6px);
+  transition:border-color .3s var(--cc5-ease),box-shadow .3s var(--cc5-ease);
+}
+.chidino-customization-card:hover{
+  border-color:var(--cc5-accent-line);
+  box-shadow:0 18px 44px rgba(89,48,20,.10);
+}
+
+.chidino-customization-card-head{
+  display:flex;align-items:center;gap:9px;
+  margin-bottom:12px;
+}
+.chidino-customization-card-icon{
+  width:30px;height:30px;flex:none;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--cc5-accent-soft);
+  color:var(--cc5-accent);
+  transition:background .6s var(--cc5-ease),color .6s var(--cc5-ease);
+}
+.chidino-customization-card-icon svg{width:14px;height:14px}
+.chidino-customization-card-head b{
+  display:block;font-size:11px;font-weight:700;color:var(--cc5-ink);
+}
+.chidino-customization-card-head small{
+  display:block;margin-top:2px;font-size:9px;color:var(--cc5-muted);
+}
+
+/* logo drop */
+.chidino-customization-logo-drop{
+  display:flex;align-items:center;gap:10px;
+  padding:10px;
+  border:1px dashed rgba(43,24,12,.16);
+  border-radius:10px;
+  background:rgba(250,235,196,.18);
+  transition:border-color .3s var(--cc5-ease),background .3s var(--cc5-ease);
+}
+.chidino-customization-logo-drop:hover{
+  border-color:var(--cc5-accent);
+  background:var(--cc5-accent-soft);
+}
+.chidino-customization-logo-preview{
+  width:34px;height:34px;flex:none;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--cc5-accent);color:#fff;
+  font-size:13px;font-weight:800;
+  transition:background .6s var(--cc5-ease);
+  box-shadow:0 6px 14px var(--cc5-accent-soft);
+}
+.chidino-customization-logo-text{flex:1;min-width:0}
+.chidino-customization-logo-text b{
+  display:block;font-size:10px;font-weight:700;color:var(--cc5-ink);
+}
+.chidino-customization-logo-text small{
+  display:block;margin-top:2px;font-size:8px;color:var(--cc5-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chidino-customization-logo-btn{
+  width:28px;height:28px;flex:none;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:#fff;border:1px solid rgba(43,24,12,.10);
+  color:var(--cc5-accent);
+}
+.chidino-customization-logo-btn svg{width:13px;height:13px}
+
+/* palettes */
+.chidino-customization-palettes{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+.chidino-customization-palette{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:10px;
+  background:#fff;
+  font-family:inherit;
+  cursor:pointer;
+  transition:all .22s var(--cc5-ease);
+}
+.chidino-customization-palette:hover{border-color:rgba(43,24,12,.18)}
+.chidino-customization-palette.is-active{
+  border-color:var(--swatch);
+  background:color-mix(in srgb,var(--swatch) 6%,#fff);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--swatch) 12%,transparent);
+}
+.chidino-customization-palette-swatch{
+  width:22px;height:22px;flex:none;
+  border-radius:7px;
+  background:var(--swatch);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);
+  position:relative;
+}
+.chidino-customization-palette.is-active .chidino-customization-palette-swatch:after{
+  content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/60% no-repeat;
+}
+.chidino-customization-palette-name{
+  font-size:10px;font-weight:700;color:var(--cc5-ink);
+}
+
+/* themes */
+.chidino-customization-themes{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.chidino-customization-theme{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:8px 6px;
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:10px;
+  background:#fff;
+  font-family:inherit;font-size:10px;font-weight:700;color:#5a4d43;
+  cursor:pointer;
+  transition:all .22s var(--cc5-ease);
+}
+.chidino-customization-theme:hover{border-color:rgba(43,24,12,.18)}
+.chidino-customization-theme.is-active{
+  border-color:var(--cc5-accent);
+  background:var(--cc5-accent-soft);
+  color:var(--cc5-accent);
+  box-shadow:0 0 0 3px var(--cc5-accent-soft);
+}
+.chidino-customization-theme-preview{
+  display:flex;flex-direction:column;gap:3px;
+  width:100%;padding:6px;
+  border-radius:6px;
+  background:rgba(43,24,12,.04);
+}
+.chidino-customization-theme-preview i{
+  display:block;height:4px;border-radius:2px;
+  background:rgba(43,24,12,.18);
+}
+.chidino-customization-theme-preview i:first-child{width:60%}
+.chidino-customization-theme-preview i:nth-child(2){width:100%}
+.chidino-customization-theme-preview i:last-child{width:80%}
+.chidino-customization-theme-preview-modern i{border-radius:2px}
+.chidino-customization-theme-preview-classic i{
+  border-radius:0;height:2px;
+  background:rgba(43,24,12,.28);
+}
+.chidino-customization-theme-preview-classic i:first-child{width:40%;margin-inline:auto}
+
+/* type */
+.chidino-customization-type-sample{
+  display:flex;align-items:center;gap:10px;
+  padding:10px;
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:10px;
+  background:#fff;
+}
+.chidino-customization-type-sample-label{
+  width:34px;height:34px;flex:none;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--cc5-accent-soft);
+  color:var(--cc5-accent);
+  font-family:'DM Serif Display','Playfair Display',serif;
+  font-size:18px;font-weight:700;
+  transition:all .6s var(--cc5-ease);
+}
+.chidino-customization-type-sample b{
+  display:block;font-size:10px;font-weight:700;color:var(--cc5-ink);
+}
+.chidino-customization-type-sample small{
+  display:block;margin-top:2px;font-size:8px;color:var(--cc5-muted);
+}
+
+/* ============================================================
+   THEME MODIFIERS — applied to preview via JS
+   ============================================================ */
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-headline,
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-brand b,
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-product-info b,
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-tag{
+  font-family:'DM Serif Display','Playfair Display','Estedad',serif;
+  letter-spacing:0;
+}
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-tag{
+  border-radius:2px;
+  text-transform:none;
+  letter-spacing:.6px;
+}
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-btn,
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-cta{
+  border-radius:3px;
+}
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-product,
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-product-thumb{
+  border-radius:6px;
+}
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-store-cats li{
+  border-radius:2px;
+}
+.chidino-customization-preview[data-theme="classic"] .chidino-customization-storefront{
+  background:
+    radial-gradient(ellipse at 92% 12%,var(--cc5-accent-soft),transparent 46%),
+    linear-gradient(180deg,#fffdfa 0%,#fbf4e6 100%);
+}
+
+/* ============================================================
+   SUPPORTING POINTS
+   ============================================================ */
+.chidino-customization-points{
+  position:relative;z-index:3;
+  list-style:none;margin:clamp(28px,3.6vw,48px) 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.chidino-customization-point{
+  padding:18px;
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:16px;
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(6px);
+  transition:transform .22s var(--cc5-ease),box-shadow .22s var(--cc5-ease),border-color .22s;
+}
+.chidino-customization-point:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 36px rgba(89,48,20,.08);
+  border-color:var(--cc5-accent-line);
+}
+.chidino-customization-point-icon{
+  display:inline-grid;place-items:center;
+  width:36px;height:36px;
+  margin-bottom:12px;
+  border-radius:11px;
+  background:var(--cc5-accent-soft);
+  color:var(--cc5-accent);
+  transition:background .6s var(--cc5-ease),color .6s var(--cc5-ease);
+}
+.chidino-customization-point-icon svg{width:16px;height:16px}
+.chidino-customization-point b{
+  display:block;font-size:13px;font-weight:800;color:var(--cc5-ink);
+  line-height:1.6;
+}
+.chidino-customization-point small{
+  display:block;margin-top:6px;
+  font-size:11px;line-height:1.9;color:#81766e;
+}
+
+/* ---------- final statement ---------- */
+.chidino-customization-final{
+  position:relative;z-index:3;
+  margin:clamp(28px,3.6vw,48px) 0 0;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  text-align:center;
+  font-size:clamp(14px,1.6vw,18px);
+  font-weight:700;color:var(--cc5-ink);
+  letter-spacing:-.2px;
+}
+.chidino-customization-final-line{
+  display:block;width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cc5-accent));
+  transition:background .6s var(--cc5-ease);
+}
+.chidino-customization-final-line:last-child{
+  background:linear-gradient(90deg,var(--cc5-accent),transparent);
+}
+
+/* ============================================================
+   MOTION — initial states (JS overrides with GSAP)
+   ============================================================ */
+.chidino-customization.is-reveal-ready .chidino-customization-title-line,
+.chidino-customization.is-reveal-ready .chidino-customization-eyebrow,
+.chidino-customization.is-reveal-ready .chidino-customization-desc{
+  opacity:0;transform:translateY(18px);
+}
+.chidino-customization.is-reveal-ready .chidino-customization-preview{
+  opacity:0;
+}
+.chidino-customization.is-reveal-ready .chidino-customization-card{
+  opacity:0;transform:translateY(14px);
+}
+.chidino-customization.is-reveal-ready .chidino-customization-point,
+.chidino-customization.is-reveal-ready .chidino-customization-final{
+  opacity:0;transform:translateY(14px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1180px){
+  .chidino-customization-stage{
+    grid-template-columns:1fr;
+  }
+  .chidino-customization-controls{
+    position:static;
+    flex-direction:row;flex-wrap:wrap;
+  }
+  .chidino-customization-card{
+    flex:1 1 220px;
+  }
+}
+
+@media(max-width:1024px){
+  .chidino-customization-store-products{grid-template-columns:repeat(2,1fr)}
+  .chidino-customization-store-hero{grid-template-columns:1fr}
+  .chidino-customization-store-hero-visual{
+    order:-1;
+    max-width:280px;margin:0 auto;
+  }
+  .chidino-customization-store-desc{max-width:none}
+}
+
+@media(max-width:800px){
+  .chidino-customization{
+    border-radius:22px;
+    padding:32px 20px 40px;
+    margin-top:12px;
+  }
+  .chidino-customization-title{
+    font-size:clamp(28px,6vw,38px);
+    letter-spacing:-1.2px;line-height:1.45;
+  }
+  .chidino-customization-desc{
+    font-size:12px;line-height:2.05;margin-top:16px;
+  }
+  .chidino-customization-stage{gap:16px}
+  .chidino-customization-controls{
+    flex-direction:column;
+  }
+  .chidino-customization-card{flex:1 1 auto}
+
+  .chidino-customization-storefront{padding:16px}
+  .chidino-customization-store-nav{flex-wrap:wrap;gap:10px}
+  .chidino-customization-store-links{gap:12px}
+  .chidino-customization-store-links a{font-size:10px}
+  .chidino-customization-store-brand b{font-size:12px}
+
+  .chidino-customization-store-products{grid-template-columns:1fr}
+
+  .chidino-customization-points{grid-template-columns:1fr}
+  .chidino-customization-final{flex-direction:column;gap:10px}
+  .chidino-customization-final-line{width:40px}
+}
+
+@media(max-width:520px){
+  .chidino-customization-store-links{display:none}
+  .chidino-customization-palettes{grid-template-columns:1fr 1fr}
+  .chidino-customization-themes{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .chidino-customization *,
+  .chidino-customization *:before,
+  .chidino-customization *:after{
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+  .chidino-customization.is-reveal-ready .chidino-customization-title-line,
+  .chidino-customization.is-reveal-ready .chidino-customization-eyebrow,
+  .chidino-customization.is-reveal-ready .chidino-customization-desc,
+  .chidino-customization.is-reveal-ready .chidino-customization-preview,
+  .chidino-customization.is-reveal-ready .chidino-customization-card,
+  .chidino-customization.is-reveal-ready .chidino-customization-point,
+  .chidino-customization.is-reveal-ready .chidino-customization-final{
+    opacity:1 !important;
+    transform:none !important;
+  }
+}

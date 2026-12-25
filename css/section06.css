@@ -1,0 +1,483 @@
+/* ============================================================
+   SECTION 06 — CHIDINO ONBOARDING (3 SIMPLE STEPS)
+   Scoped under .chidino-onboarding
+   ============================================================ */
+
+.chidino-onboarding{
+  --co-orange:#EA431C;
+  --co-orange-2:#F36B3F;
+  --co-red:#B81D24;
+  --co-red-2:#DD1D1D;
+  --co-warm:#FCA653;
+  --co-cream:#FAEBC4;
+  --co-paper:#FFFCF8;
+  --co-white:#FFFFFF;
+  --co-ink:#2B180C;
+  --co-text:#1F2937;
+  --co-muted:#6B7280;
+  --co-line:rgba(43,24,12,.10);
+  --co-ease:cubic-bezier(.22,.8,.2,1);
+  --co-shadow:0 28px 80px rgba(89,48,20,.12);
+  --co-radius:30px;
+
+  position:relative;
+  isolation:isolate;
+  width:min(1500px,100%);
+  margin:clamp(18px,2.4vw,36px) auto 0;
+  border:1px solid rgba(86,51,28,.10);
+  border-radius:var(--co-radius);
+  background:var(--co-paper);
+  box-shadow:var(--co-shadow);
+  overflow:hidden;
+  padding:clamp(40px,5vw,84px) clamp(24px,5.3vw,82px);
+  font-family:'Estedad','Vazirmatn',sans-serif;
+  color:var(--co-ink);
+  direction:rtl;
+}
+
+.chidino-onboarding:before{
+  content:"";
+  position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 78% 30%,rgba(250,235,196,.42),transparent 42%),
+    radial-gradient(ellipse at 18% 82%,rgba(252,166,83,.14),transparent 46%),
+    linear-gradient(115deg,#fffdfa 0%,#fffaf2 100%);
+}
+.chidino-onboarding:after{
+  content:"";
+  position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+/* ---------- decorative layer ---------- */
+.chidino-onboarding-bg{
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+}
+.chidino-onboarding-dots{
+  position:absolute;top:12%;left:6%;width:120px;height:120px;
+  background-image:radial-gradient(rgba(234,67,28,.22) 1.2px,transparent 1.2px);
+  background-size:12px 12px;opacity:.7;
+}
+.chidino-onboarding-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(183,94,50,.14);
+}
+.chidino-onboarding-ring-1{
+  width:520px;height:520px;left:-160px;top:50%;transform:translateY(-50%);
+}
+.chidino-onboarding-ring-2{
+  width:340px;height:340px;left:-60px;top:50%;transform:translateY(-50%);
+  border-style:dashed;border-color:rgba(234,67,28,.16);
+}
+.chidino-onboarding-blob{
+  position:absolute;right:2%;top:50%;width:min(40%,480px);aspect-ratio:1;
+  transform:translateY(-50%);
+  border-radius:48% 52% 44% 56%/54% 46% 54% 46%;
+  background:radial-gradient(circle at 35% 30%,rgba(250,235,196,.9),rgba(252,166,83,.30) 58%,transparent 74%);
+  filter:blur(2px);opacity:.9;
+}
+.chidino-onboarding-star{
+  position:absolute;color:var(--co-orange);font-size:18px;opacity:.5;line-height:1;
+}
+.chidino-onboarding-star-1{top:14%;left:12%}
+.chidino-onboarding-star-2{bottom:14%;left:42%;font-size:12px;opacity:.35}
+
+/* ---------- header ---------- */
+.chidino-onboarding-header{
+  position:relative;z-index:3;max-width:780px;
+  margin:0 0 clamp(24px,3.4vw,44px);
+}
+.chidino-onboarding-eyebrow{
+  margin:0 0 18px;
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+  color:var(--co-orange);direction:ltr;text-align:right;
+}
+.chidino-onboarding-title{
+  margin:0;
+  font-size:clamp(30px,3.6vw,50px);
+  line-height:1.45;letter-spacing:-1.6px;font-weight:850;
+  color:var(--co-ink);
+}
+.chidino-onboarding-title-line{display:block;overflow:hidden}
+.chidino-onboarding-title-inner{display:inline-block}
+.chidino-onboarding-title-accent{color:var(--co-orange)}
+.chidino-onboarding-desc{
+  margin:18px 0 0;
+  font-size:14px;line-height:2.2;font-weight:450;
+  color:#81766e;max-width:540px;
+}
+
+/* ============================================================
+   STEPS RAIL
+   ============================================================ */
+.chidino-onboarding-steps{
+  position:relative;z-index:3;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2vw,28px);
+  align-items:stretch;
+}
+
+/* the connecting rail sits behind all step cards */
+.chidino-onboarding-rail{
+  position:absolute;
+  top:34px;
+  left:8%;right:8%;
+  height:2px;
+  z-index:0;
+  pointer-events:none;
+}
+.chidino-onboarding-rail-base{
+  position:absolute;inset:0;
+  background-image:linear-gradient(90deg,rgba(43,24,12,.18) 50%,transparent 0);
+  background-size:10px 2px;
+  background-repeat:repeat-x;
+  border-radius:2px;
+  opacity:.55;
+}
+.chidino-onboarding-rail-fill{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--co-orange),var(--co-orange-2));
+  border-radius:2px;
+  transform-origin:right center;   /* RTL: fill grows right → left */
+  transform:scaleX(0);
+  box-shadow:0 0 12px rgba(234,67,28,.35);
+  transition:transform .9s var(--co-ease);
+}
+.chidino-onboarding-steps.is-progress .chidino-onboarding-rail-fill{
+  transform:scaleX(1);
+}
+
+/* ---------- step ---------- */
+.chidino-onboarding-step{
+  position:relative;
+  z-index:2;
+  display:flex;flex-direction:column;
+  gap:14px;
+  padding-top:0;
+  cursor:default;
+  transition:transform .3s var(--co-ease);
+}
+.chidino-onboarding-step:hover{transform:translateY(-3px)}
+
+/* step node (big number) */
+.chidino-onboarding-node{
+  position:relative;
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 14px 6px 10px;
+  border-radius:999px;
+  background:var(--co-paper);
+  border:1px solid rgba(43,24,12,.08);
+  box-shadow:0 8px 22px rgba(89,48,20,.06);
+  transition:border-color .3s var(--co-ease), box-shadow .3s var(--co-ease), background .3s var(--co-ease);
+}
+.chidino-onboarding-step:hover .chidino-onboarding-node,
+.chidino-onboarding-step.is-active .chidino-onboarding-node{
+  border-color:rgba(234,67,28,.35);
+  box-shadow:0 10px 26px rgba(234,67,28,.14);
+  background:#fff;
+}
+.chidino-onboarding-node-num{
+  font-family:'DM Sans',sans-serif;
+  font-size:18px;font-weight:800;letter-spacing:-.5px;
+  color:var(--co-orange);direction:ltr;line-height:1;
+}
+.chidino-onboarding-node-label{
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--co-muted);direction:ltr;white-space:nowrap;
+  padding-inline-start:10px;
+  border-inline-start:1px solid rgba(43,24,12,.10);
+}
+.chidino-onboarding-step:hover .chidino-onboarding-node-label,
+.chidino-onboarding-step.is-active .chidino-onboarding-node-label{color:var(--co-ink)}
+
+/* step title + desc */
+.chidino-onboarding-step-title{
+  margin:0;
+  font-size:clamp(16px,1.5vw,20px);
+  font-weight:800;letter-spacing:-.4px;
+  color:var(--co-ink);
+}
+.chidino-onboarding-step-desc{
+  margin:0;
+  font-size:12px;line-height:2;color:#81766e;
+  max-width:300px;
+}
+
+/* ---------- visual shell ---------- */
+.chidino-onboarding-visual{
+  position:relative;
+  margin-top:4px;
+  border-radius:20px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(43,24,12,.08);
+  box-shadow:0 18px 44px rgba(89,48,20,.09);
+  aspect-ratio:4 / 3.3;
+  transition:box-shadow .35s var(--co-ease), border-color .35s var(--co-ease);
+}
+.chidino-onboarding-step:hover .chidino-onboarding-visual,
+.chidino-onboarding-step.is-active .chidino-onboarding-visual{
+  border-color:rgba(234,67,28,.22);
+  box-shadow:0 24px 54px rgba(89,48,20,.13);
+}
+.chidino-onboarding-visual img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 1.1s var(--co-ease), filter .6s var(--co-ease);
+  will-change:transform;
+}
+.chidino-onboarding-step:hover .chidino-onboarding-visual img,
+.chidino-onboarding-step.is-active .chidino-onboarding-visual img{
+  transform:scale(1.04);
+}
+
+/* image fallback (shown if asset missing) */
+.chidino-onboarding-visual.is-fallback img{opacity:0}
+.chidino-onboarding-visual.is-fallback{
+  background:
+    radial-gradient(circle at 35% 30%,rgba(250,235,196,.9),rgba(252,166,83,.35) 60%,transparent 78%),
+    linear-gradient(160deg,#fffdfa,#fff6ec);
+}
+.chidino-onboarding-visual.is-fallback:after{
+  content:"";
+  position:absolute;inset:18%;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--co-warm),var(--co-orange) 72%);
+  opacity:.75;
+  filter:blur(1px);
+}
+
+/* step 03 live pill */
+.chidino-onboarding-live{
+  position:absolute;top:12px;right:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(34,197,94,.10);
+  border:1px solid rgba(34,197,94,.24);
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:1.2px;
+  color:#15803D;
+  backdrop-filter:blur(6px);
+}
+.chidino-onboarding-live-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#22C55E;
+  box-shadow:0 0 0 0 rgba(34,197,94,.5);
+  animation:co-pulse 2s ease-out infinite;
+}
+@keyframes co-pulse{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}
+  70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}
+  100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
+
+/* step 01 identity chip overlay */
+.chidino-onboarding-identity{
+  position:absolute;left:12px;bottom:12px;z-index:3;
+  display:flex;align-items:center;gap:9px;
+  padding:8px 12px 8px 8px;
+  border-radius:12px;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 26px rgba(67,37,17,.14);
+  backdrop-filter:blur(10px);
+}
+.chidino-onboarding-identity-mark{
+  width:30px;height:30px;flex:none;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--co-orange);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:800;
+  box-shadow:0 6px 14px rgba(234,67,28,.28);
+}
+.chidino-onboarding-identity-text{
+  display:flex;flex-direction:column;gap:1px;min-width:0;
+}
+.chidino-onboarding-identity-text b{
+  font-size:11px;font-weight:800;color:var(--co-ink);
+  white-space:nowrap;
+}
+.chidino-onboarding-identity-text small{
+  font-size:8px;color:var(--co-muted);white-space:nowrap;
+}
+
+/* step 02 floating product chip */
+.chidino-onboarding-chip{
+  position:absolute;z-index:3;
+  display:flex;align-items:center;gap:9px;
+  padding:7px 11px 7px 7px;
+  border-radius:12px;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 26px rgba(67,37,17,.14);
+  backdrop-filter:blur(10px);
+  animation:co-float 5s ease-in-out infinite;
+}
+.chidino-onboarding-chip-1{top:14%;left:10%}
+.chidino-onboarding-chip-2{bottom:14%;right:10%;animation-delay:-2.4s}
+.chidino-onboarding-chip-thumb{
+  width:30px;height:30px;flex:none;border-radius:9px;
+  background:radial-gradient(circle at 35% 30%,var(--co-warm),var(--co-orange) 72%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);
+}
+.chidino-onboarding-chip-text{display:flex;flex-direction:column;gap:1px}
+.chidino-onboarding-chip-text b{font-size:10px;font-weight:800;color:var(--co-ink);white-space:nowrap}
+.chidino-onboarding-chip-text small{
+  font-family:'DM Sans',sans-serif;direction:ltr;
+  font-size:9px;font-weight:700;color:var(--co-orange);white-space:nowrap;
+}
+@keyframes co-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+
+/* step 02 add cue */
+.chidino-onboarding-add{
+  position:absolute;bottom:14%;left:10%;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(234,67,28,.10);
+  border:1px dashed rgba(234,67,28,.35);
+  font-size:9px;font-weight:700;color:var(--co-orange);
+  backdrop-filter:blur(6px);
+}
+.chidino-onboarding-add svg{width:11px;height:11px}
+
+/* ---------- footer note ---------- */
+.chidino-onboarding-note{
+  position:relative;z-index:3;
+  margin-top:clamp(24px,3vw,40px);
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  font-size:12px;font-weight:600;color:#81766e;
+  text-align:center;
+}
+.chidino-onboarding-note-line{
+  width:44px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--co-orange));
+}
+.chidino-onboarding-note-line:last-child{
+  background:linear-gradient(90deg,var(--co-orange),transparent);
+}
+.chidino-onboarding-note b{color:var(--co-ink);font-weight:800}
+
+/* ============================================================
+   MOTION — initial states (GSAP overrides)
+   ============================================================ */
+.chidino-onboarding.is-reveal-ready .chidino-onboarding-eyebrow,
+.chidino-onboarding.is-reveal-ready .chidino-onboarding-desc{
+  opacity:0;transform:translateY(16px);
+}
+.chidino-onboarding.is-reveal-ready .chidino-onboarding-title-inner{
+  transform:translateY(110%);
+}
+.chidino-onboarding.is-reveal-ready .chidino-onboarding-step{
+  opacity:0;transform:translateY(20px);
+}
+.chidino-onboarding.is-reveal-ready .chidino-onboarding-note{
+  opacity:0;transform:translateY(12px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1100px){
+  .chidino-onboarding-steps{gap:14px}
+  .chidino-onboarding-step-desc{font-size:11px;max-width:none}
+  .chidino-onboarding-visual{aspect-ratio:4 / 3.6}
+}
+
+@media(max-width:900px){
+  .chidino-onboarding{
+    border-radius:22px;
+    padding:32px 20px 40px;
+    margin-top:12px;
+  }
+  .chidino-onboarding-title{
+    font-size:clamp(26px,6vw,38px);
+    letter-spacing:-1.2px;line-height:1.45;
+  }
+  .chidino-onboarding-desc{font-size:12px;line-height:2.05;margin-top:14px}
+
+  /* stack vertically */
+  .chidino-onboarding-steps{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .chidino-onboarding-rail{
+    top:0;bottom:0;left:auto;right:22px;
+    width:2px;height:auto;
+  }
+  .chidino-onboarding-rail-base{
+    background-image:linear-gradient(180deg,rgba(43,24,12,.18) 50%,transparent 0);
+    background-size:2px 10px;
+    background-repeat:repeat-y;
+  }
+  .chidino-onboarding-rail-fill{
+    transform-origin:top center;
+    transform:scaleY(0);
+    background:linear-gradient(180deg,var(--co-orange),var(--co-orange-2));
+  }
+  .chidino-onboarding-steps.is-progress .chidino-onboarding-rail-fill{
+    transform:scaleY(1);
+  }
+
+  .chidino-onboarding-step{
+    padding-inline-start:44px;
+    position:relative;
+  }
+  .chidino-onboarding-node{
+    position:absolute;
+    right:0;top:0;
+    padding:4px 10px 4px 8px;
+  }
+  .chidino-onboarding-node-label{display:none}
+  .chidino-onboarding-step-title{font-size:16px}
+  .chidino-onboarding-step-desc{font-size:11px;line-height:1.9}
+  .chidino-onboarding-visual{aspect-ratio:16 / 10}
+}
+
+@media(max-width:520px){
+  .chidino-onboarding{
+    border-radius:0;
+    padding:28px 16px 34px;
+    border-left:0;border-right:0;
+  }
+  .chidino-onboarding-title{font-size:clamp(22px,7vw,30px);letter-spacing:-1px}
+  .chidino-onboarding-desc{font-size:11px;line-height:2}
+  .chidino-onboarding-steps{gap:18px}
+  .chidino-onboarding-step{padding-inline-start:38px}
+  .chidino-onboarding-node-num{font-size:15px}
+  .chidino-onboarding-step-title{font-size:15px}
+  .chidino-onboarding-visual{aspect-ratio:4 / 3}
+  .chidino-onboarding-note{font-size:10px;gap:8px}
+  .chidino-onboarding-note-line{width:26px}
+}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .chidino-onboarding *,
+  .chidino-onboarding *:before,
+  .chidino-onboarding *:after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .chidino-onboarding.is-reveal-ready .chidino-onboarding-eyebrow,
+  .chidino-onboarding.is-reveal-ready .chidino-onboarding-desc,
+  .chidino-onboarding.is-reveal-ready .chidino-onboarding-title-inner,
+  .chidino-onboarding.is-reveal-ready .chidino-onboarding-step,
+  .chidino-onboarding.is-reveal-ready .chidino-onboarding-note{
+    opacity:1 !important;
+    transform:none !important;
+  }
+  .chidino-onboarding-rail-fill{transform:scaleX(1) !important}
+  @media(max-width:900px){
+    .chidino-onboarding-rail-fill{transform:scaleY(1) !important}
+  }
+}

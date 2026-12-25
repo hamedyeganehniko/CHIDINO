@@ -1,0 +1,634 @@
+/* ============================================================
+   SECTION 07 — CHIDINO SUBSCRIPTION PLANS & PRICING
+   Scoped under .chidino-pricing
+   ============================================================ */
+
+.chidino-pricing{
+  --cp-orange:#EA431C;
+  --cp-orange-2:#F36B3F;
+  --cp-red:#B81D24;
+  --cp-red-2:#DD1D1D;
+  --cp-warm:#FCA653;
+  --cp-cream:#FAEBC4;
+  --cp-paper:#FFFCF8;
+  --cp-white:#FFFFFF;
+  --cp-ink:#2B180C;
+  --cp-text:#1F2937;
+  --cp-muted:#6B7280;
+  --cp-line:rgba(43,24,12,.10);
+  --cp-ease:cubic-bezier(.22,.8,.2,1);
+  --cp-shadow:0 28px 80px rgba(89,48,20,.12);
+  --cp-radius:30px;
+
+  position:relative;
+  isolation:isolate;
+  width:min(1500px,100%);
+  margin:clamp(18px,2.4vw,36px) auto 0;
+  border:1px solid rgba(86,51,28,.10);
+  border-radius:var(--cp-radius);
+  background:var(--cp-paper);
+  box-shadow:var(--cp-shadow);
+  overflow:hidden;
+  padding:clamp(40px,5vw,84px) clamp(24px,5.3vw,82px);
+  font-family:'Estedad','Vazirmatn',sans-serif;
+  color:var(--cp-ink);
+  direction:rtl;
+}
+
+.chidino-pricing:before{
+  content:"";
+  position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse at 78% 30%,rgba(250,235,196,.42),transparent 42%),
+    radial-gradient(ellipse at 18% 82%,rgba(252,166,83,.14),transparent 46%),
+    linear-gradient(115deg,#fffdfa 0%,#fffaf2 100%);
+}
+.chidino-pricing:after{
+  content:"";
+  position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+/* ---------- decorative layer ---------- */
+.chidino-pricing-bg{
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+}
+.chidino-pricing-dots{
+  position:absolute;top:12%;left:6%;width:120px;height:120px;
+  background-image:radial-gradient(rgba(234,67,28,.22) 1.2px,transparent 1.2px);
+  background-size:12px 12px;opacity:.7;
+}
+.chidino-pricing-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(183,94,50,.14);
+}
+.chidino-pricing-ring-1{
+  width:520px;height:520px;right:-160px;top:50%;transform:translateY(-50%);
+}
+.chidino-pricing-ring-2{
+  width:340px;height:340px;right:-60px;top:50%;transform:translateY(-50%);
+  border-style:dashed;border-color:rgba(234,67,28,.16);
+}
+.chidino-pricing-star{
+  position:absolute;color:var(--cp-orange);font-size:18px;opacity:.5;line-height:1;
+}
+.chidino-pricing-star-1{top:14%;right:12%}
+.chidino-pricing-star-2{bottom:14%;right:40%;font-size:12px;opacity:.35}
+
+/* ---------- header ---------- */
+.chidino-pricing-header{
+  position:relative;z-index:3;max-width:780px;
+  margin:0 0 clamp(24px,3.4vw,44px);
+}
+.chidino-pricing-eyebrow{
+  margin:0 0 18px;
+  font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+  color:var(--cp-orange);direction:ltr;text-align:right;
+}
+.chidino-pricing-title{
+  margin:0;
+  font-size:clamp(30px,3.6vw,50px);
+  line-height:1.45;letter-spacing:-1.6px;font-weight:850;
+  color:var(--cp-ink);
+}
+.chidino-pricing-title-line{display:block;overflow:hidden}
+.chidino-pricing-title-inner{display:inline-block}
+.chidino-pricing-title-accent{color:var(--cp-orange)}
+.chidino-pricing-desc{
+  margin:18px 0 0;
+  font-size:14px;line-height:2.2;font-weight:450;
+  color:#81766e;max-width:540px;
+}
+
+/* ============================================================
+   TOOLBAR — billing switch + trial chip
+   ============================================================ */
+.chidino-pricing-toolbar{
+  position:relative;z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:clamp(20px,2.4vw,30px);
+}
+
+/* billing switch */
+.chidino-pricing-switch{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:5px;
+  border-radius:999px;
+  background:rgba(43,24,12,.05);
+  border:1px solid rgba(43,24,12,.08);
+}
+.chidino-pricing-switch-thumb{
+  position:absolute;
+  top:5px;bottom:5px;
+  right:5px;
+  width:calc(50% - 7px);
+  border-radius:999px;
+  background:#fff;
+  box-shadow:0 6px 16px rgba(89,48,20,.10);
+  transition:transform .45s var(--cp-ease);
+  z-index:0;
+}
+.chidino-pricing-switch.is-annual .chidino-pricing-switch-thumb{
+  transform:translateX(calc(-100% - 4px));
+}
+.chidino-pricing-switch-btn{
+  position:relative;z-index:1;
+  padding:9px 20px;
+  border:0;border-radius:999px;
+  background:transparent;
+  font-family:inherit;font-size:12px;font-weight:700;
+  color:var(--cp-muted);
+  cursor:pointer;
+  transition:color .3s var(--cp-ease);
+  white-space:nowrap;
+}
+.chidino-pricing-switch-btn.is-active{color:var(--cp-ink)}
+.chidino-pricing-switch-btn:focus-visible{
+  outline:2px solid var(--cp-orange);
+  outline-offset:2px;
+}
+.chidino-pricing-switch-hint{
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;font-weight:700;
+  color:var(--cp-orange);
+  letter-spacing:.2px;
+  white-space:nowrap;
+}
+
+/* trial chip */
+.chidino-pricing-trial-chip{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:9px 16px 9px 12px;
+  border-radius:999px;
+  background:rgba(34,197,94,.08);
+  border:1px solid rgba(34,197,94,.20);
+  font-size:11px;font-weight:700;color:#15803D;
+}
+.chidino-pricing-trial-chip svg{width:14px;height:14px;flex:none}
+.chidino-pricing-trial-chip b{font-weight:800}
+
+/* ============================================================
+   PLAN GRID
+   ============================================================ */
+.chidino-pricing-grid{
+  position:relative;z-index:3;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,22px);
+  align-items:stretch;
+}
+
+/* ---------- plan card ---------- */
+.chidino-pricing-card{
+  position:relative;
+  display:flex;flex-direction:column;
+  padding:clamp(20px,2.2vw,28px);
+  border:1px solid rgba(43,24,12,.08);
+  border-radius:22px;
+  background:linear-gradient(180deg,#ffffff 0%,#fffaf5 100%);
+  transition:transform .35s var(--cp-ease), box-shadow .35s var(--cp-ease), border-color .35s var(--cp-ease);
+}
+.chidino-pricing-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 22px 48px rgba(89,48,20,.10);
+  border-color:rgba(234,67,28,.18);
+}
+
+/* recommended / professional emphasis */
+.chidino-pricing-card.is-featured{
+  border-color:rgba(234,67,28,.26);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(250,235,196,.55),transparent 62%),
+    linear-gradient(180deg,#ffffff 0%,#fff6ea 100%);
+  box-shadow:0 24px 56px rgba(89,48,20,.12);
+}
+@media(min-width:901px){
+  .chidino-pricing-card.is-featured{
+    transform:translateY(-8px);
+  }
+  .chidino-pricing-card.is-featured:hover{
+    transform:translateY(-12px);
+  }
+}
+
+/* selected state */
+.chidino-pricing-card.is-selected{
+  border-color:var(--cp-orange);
+  box-shadow:0 0 0 3px rgba(234,67,28,.14), 0 22px 48px rgba(89,48,20,.10);
+}
+
+/* badge */
+.chidino-pricing-badge{
+  position:absolute;
+  top:-11px;right:22px;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--cp-orange);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:.6px;
+  box-shadow:0 8px 18px rgba(234,67,28,.28);
+  white-space:nowrap;
+}
+.chidino-pricing-badge svg{width:11px;height:11px}
+
+/* head */
+.chidino-pricing-card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;margin-bottom:6px;
+}
+.chidino-pricing-card-name{
+  margin:0;
+  font-size:20px;font-weight:850;letter-spacing:-.4px;
+  color:var(--cp-ink);
+}
+.chidino-pricing-card-en{
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--cp-muted);
+  padding:4px 9px;border-radius:6px;
+  background:rgba(43,24,12,.04);
+  direction:ltr;
+}
+.chidino-pricing-card.is-featured .chidino-pricing-card-en{
+  color:var(--cp-orange);
+  background:rgba(234,67,28,.08);
+}
+.chidino-pricing-card-aud{
+  margin:0 0 18px;
+  font-size:11px;line-height:1.9;color:#81766e;
+  min-height:2.6em;
+}
+
+/* price block */
+.chidino-pricing-price-block{
+  padding-bottom:18px;
+  margin-bottom:18px;
+  border-bottom:1px dashed rgba(43,24,12,.10);
+}
+.chidino-pricing-price-row{
+  display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+}
+.chidino-pricing-price-value{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(28px,3vw,38px);
+  font-weight:800;letter-spacing:-1px;
+  color:var(--cp-ink);
+  line-height:1.1;
+  direction:ltr;
+  display:inline-block;
+  transition:opacity .25s var(--cp-ease), transform .25s var(--cp-ease);
+}
+.chidino-pricing-price-value.is-updating{opacity:0;transform:translateY(6px)}
+.chidino-pricing-price-unit{
+  font-size:11px;font-weight:600;color:var(--cp-muted);
+}
+.chidino-pricing-price-period{
+  font-size:11px;font-weight:600;color:var(--cp-muted);
+}
+.chidino-pricing-price-meta{
+  margin-top:8px;
+  font-size:10px;font-weight:600;color:var(--cp-muted);
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.chidino-pricing-price-meta b{color:var(--cp-ink);font-weight:800}
+.chidino-pricing-price-discount{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 8px;border-radius:999px;
+  background:rgba(34,197,94,.10);
+  border:1px solid rgba(34,197,94,.22);
+  color:#15803D;
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;font-weight:700;
+  direction:ltr;
+}
+.chidino-pricing-price-soon{
+  font-size:16px;font-weight:700;color:var(--cp-muted);
+}
+
+/* features */
+.chidino-pricing-features{
+  list-style:none;
+  margin:0 0 22px;
+  padding:0;
+  display:flex;flex-direction:column;gap:11px;
+  flex:1;
+}
+.chidino-pricing-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;line-height:1.8;color:var(--cp-text);
+}
+.chidino-pricing-feature-icon{
+  flex:none;
+  width:18px;height:18px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:rgba(234,67,28,.10);
+  color:var(--cp-orange);
+  margin-top:2px;
+}
+.chidino-pricing-feature-icon svg{width:10px;height:10px}
+.chidino-pricing-card.is-featured .chidino-pricing-feature-icon{
+  background:rgba(234,67,28,.14);
+}
+.chidino-pricing-feature-text{min-width:0}
+.chidino-pricing-feature-text small{
+  display:block;
+  font-size:9px;color:var(--cp-muted);
+  margin-top:1px;
+}
+
+/* CTA */
+.chidino-pricing-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;
+  padding:13px 18px;
+  border-radius:10px;
+  border:1px solid rgba(234,67,28,.30);
+  background:rgba(234,67,28,.06);
+  color:var(--cp-orange);
+  font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;
+  transition:all .25s var(--cp-ease);
+}
+.chidino-pricing-cta svg{width:13px;height:13px;transition:transform .25s var(--cp-ease)}
+.chidino-pricing-cta:hover{
+  background:var(--cp-orange);
+  border-color:var(--cp-orange);
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px rgba(234,67,28,.24);
+}
+.chidino-pricing-cta:hover svg{transform:translateX(-3px)}
+.chidino-pricing-card.is-featured .chidino-pricing-cta{
+  background:var(--cp-orange);
+  border-color:var(--cp-orange);
+  color:#fff;
+  box-shadow:0 10px 22px rgba(234,67,28,.22);
+}
+.chidino-pricing-card.is-featured .chidino-pricing-cta:hover{
+  background:#d93a17;
+  box-shadow:0 14px 28px rgba(234,67,28,.30);
+}
+
+/* ============================================================
+   FREE TRIAL BANNER
+   ============================================================ */
+.chidino-pricing-trial{
+  position:relative;z-index:3;
+  margin-top:clamp(24px,3vw,40px);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  padding:clamp(20px,2.4vw,28px) clamp(22px,2.6vw,32px);
+  border-radius:22px;
+  border:1px solid rgba(234,67,28,.18);
+  background:
+    radial-gradient(ellipse at 0% 50%,rgba(250,235,196,.55),transparent 55%),
+    linear-gradient(135deg,#fffdfa 0%,#fff6ec 100%);
+  box-shadow:0 18px 44px rgba(89,48,20,.08);
+}
+.chidino-pricing-trial-copy{max-width:520px}
+.chidino-pricing-trial-title{
+  margin:0 0 8px;
+  font-size:clamp(16px,1.6vw,20px);
+  font-weight:850;letter-spacing:-.3px;color:var(--cp-ink);
+}
+.chidino-pricing-trial-title b{color:var(--cp-orange)}
+.chidino-pricing-trial-desc{
+  margin:0;
+  font-size:12px;line-height:2;color:#81766e;
+}
+.chidino-pricing-trial-meta{
+  margin-top:8px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:10px;font-weight:600;color:var(--cp-muted);
+}
+.chidino-pricing-trial-meta b{color:var(--cp-ink);font-weight:800}
+.chidino-pricing-trial-actions{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.chidino-pricing-trial-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;
+  border-radius:10px;
+  border:0;
+  background:var(--cp-orange);
+  color:#fff;
+  font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 12px 26px rgba(234,67,28,.24);
+  transition:all .25s var(--cp-ease);
+}
+.chidino-pricing-trial-cta svg{width:14px;height:14px;transition:transform .25s var(--cp-ease)}
+.chidino-pricing-trial-cta:hover{
+  transform:translateY(-2px);
+  background:#d93a17;
+  box-shadow:0 16px 32px rgba(234,67,28,.30);
+}
+.chidino-pricing-trial-cta:hover svg{transform:translate(-3px,-3px)}
+.chidino-pricing-trial-note{
+  font-size:10px;color:var(--cp-muted);line-height:1.8;
+  max-width:220px;
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.chidino-pricing-modal{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  background:rgba(43,24,12,.42);
+  backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;
+  transition:opacity .3s var(--cp-ease), visibility .3s var(--cp-ease);
+}
+.chidino-pricing-modal.is-open{opacity:1;visibility:visible}
+.chidino-pricing-modal-panel{
+  position:relative;
+  width:min(440px,100%);
+  padding:28px 26px 24px;
+  border-radius:22px;
+  background:#fff;
+  border:1px solid rgba(43,24,12,.08);
+  box-shadow:0 30px 80px rgba(43,24,12,.25);
+  transform:translateY(14px) scale(.97);
+  transition:transform .35s var(--cp-ease);
+  direction:rtl;
+  font-family:'Estedad','Vazirmatn',sans-serif;
+}
+.chidino-pricing-modal.is-open .chidino-pricing-modal-panel{
+  transform:translateY(0) scale(1);
+}
+.chidino-pricing-modal-close{
+  position:absolute;top:14px;left:14px;
+  width:30px;height:30px;
+  display:grid;place-items:center;
+  border:0;border-radius:9px;
+  background:rgba(43,24,12,.06);
+  color:var(--cp-muted);
+  cursor:pointer;
+  transition:all .2s;
+}
+.chidino-pricing-modal-close:hover{
+  background:rgba(234,67,28,.10);
+  color:var(--cp-orange);
+}
+.chidino-pricing-modal-close svg{width:14px;height:14px}
+.chidino-pricing-modal-icon{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:rgba(234,67,28,.10);
+  color:var(--cp-orange);
+  margin-bottom:14px;
+}
+.chidino-pricing-modal-icon svg{width:20px;height:20px}
+.chidino-pricing-modal-title{
+  margin:0 0 8px;
+  font-size:17px;font-weight:850;letter-spacing:-.3px;
+  color:var(--cp-ink);
+}
+.chidino-pricing-modal-desc{
+  margin:0 0 16px;
+  font-size:12px;line-height:2;color:#81766e;
+}
+.chidino-pricing-modal-summary{
+  padding:13px 14px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fffdfa,#fff6ec);
+  border:1px solid rgba(234,67,28,.16);
+  margin-bottom:16px;
+}
+.chidino-pricing-modal-summary-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;font-size:11px;
+}
+.chidino-pricing-modal-summary-row + .chidino-pricing-modal-summary-row{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed rgba(43,24,12,.10);
+}
+.chidino-pricing-modal-summary-row span{color:var(--cp-muted);font-weight:600}
+.chidino-pricing-modal-summary-row b{color:var(--cp-ink);font-weight:800}
+.chidino-pricing-modal-actions{
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.chidino-pricing-modal-btn{
+  flex:1 1 auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;
+  border-radius:10px;
+  border:1px solid rgba(234,67,28,.28);
+  background:var(--cp-orange);
+  color:#fff;
+  font-family:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;
+  transition:all .22s var(--cp-ease);
+}
+.chidino-pricing-modal-btn:hover{background:#d93a17}
+.chidino-pricing-modal-btn.is-ghost{
+  background:transparent;
+  border-color:rgba(43,24,12,.14);
+  color:#74665c;
+}
+.chidino-pricing-modal-btn.is-ghost:hover{
+  background:rgba(43,24,12,.06);
+  color:var(--cp-ink);
+}
+
+/* ============================================================
+   MOTION — initial states (GSAP overrides)
+   ============================================================ */
+.chidino-pricing.is-reveal-ready .chidino-pricing-eyebrow,
+.chidino-pricing.is-reveal-ready .chidino-pricing-desc{
+  opacity:0;transform:translateY(16px);
+}
+.chidino-pricing.is-reveal-ready .chidino-pricing-title-inner{
+  transform:translateY(110%);
+}
+.chidino-pricing.is-reveal-ready .chidino-pricing-toolbar,
+.chidino-pricing.is-reveal-ready .chidino-pricing-card,
+.chidino-pricing.is-reveal-ready .chidino-pricing-trial{
+  opacity:0;transform:translateY(20px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  .chidino-pricing-grid{gap:12px}
+  .chidino-pricing-card{padding:22px 18px}
+  .chidino-pricing-card-name{font-size:18px}
+  .chidino-pricing-features li{font-size:11px}
+}
+
+@media(max-width:900px){
+  .chidino-pricing{
+    border-radius:22px;
+    padding:32px 20px 40px;
+    margin-top:12px;
+  }
+  .chidino-pricing-title{
+    font-size:clamp(26px,6vw,38px);
+    letter-spacing:-1.2px;line-height:1.45;
+  }
+  .chidino-pricing-desc{font-size:12px;line-height:2.05;margin-top:14px}
+
+  .chidino-pricing-grid{grid-template-columns:1fr;gap:14px}
+  .chidino-pricing-card.is-featured{transform:none}
+  .chidino-pricing-card.is-featured:hover{transform:translateY(-4px)}
+
+  .chidino-pricing-trial{
+    flex-direction:column;align-items:flex-start;
+    padding:22px;
+  }
+  .chidino-pricing-trial-copy{max-width:none}
+  .chidino-pricing-trial-actions{width:100%}
+  .chidino-pricing-trial-cta{flex:1 1 auto;justify-content:center}
+}
+
+@media(max-width:520px){
+  .chidino-pricing{
+    border-radius:0;
+    padding:28px 16px 34px;
+    border-left:0;border-right:0;
+  }
+  .chidino-pricing-title{font-size:clamp(22px,7vw,30px);letter-spacing:-1px}
+  .chidino-pricing-desc{font-size:11px;line-height:2}
+  .chidino-pricing-toolbar{gap:10px}
+  .chidino-pricing-switch-btn{padding:8px 14px;font-size:11px}
+  .chidino-pricing-trial-chip{padding:8px 12px 8px 9px;font-size:10px}
+  .chidino-pricing-card{padding:20px 16px}
+  .chidino-pricing-price-value{font-size:26px}
+  .chidino-pricing-features li{font-size:11px;gap:8px}
+  .chidino-pricing-modal-panel{padding:24px 20px 20px}
+}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .chidino-pricing *,
+  .chidino-pricing *:before,
+  .chidino-pricing *:after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .chidino-pricing.is-reveal-ready .chidino-pricing-eyebrow,
+  .chidino-pricing.is-reveal-ready .chidino-pricing-desc,
+  .chidino-pricing.is-reveal-ready .chidino-pricing-title-inner,
+  .chidino-pricing.is-reveal-ready .chidino-pricing-toolbar,
+  .chidino-pricing.is-reveal-ready .chidino-pricing-card,
+  .chidino-pricing.is-reveal-ready .chidino-pricing-trial{
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
